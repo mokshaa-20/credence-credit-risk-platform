@@ -1,0 +1,7 @@
+bundle:
+  name: credence
+
+targets:
+  dev:
+    default: true
+    mode: development

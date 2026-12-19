@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local configuration
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local data and generated reports
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Streamlit and Databricks local state
+.streamlit/secrets.toml
+.databricks/
+.bundle/
+
+# Editor and operating-system files
+.idea/
+Thumbs.db
+.DS_Store
