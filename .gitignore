@@ -23,6 +23,7 @@ reports/*
 .streamlit/secrets.toml
 .databricks/
 .bundle/
+.databrickscfg
 
 # Editor and operating-system files
 .idea/
