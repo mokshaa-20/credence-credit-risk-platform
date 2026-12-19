@@ -1,0 +1,9 @@
+{
+  "description": "Required columns for an uploaded loan application CSV.",
+  "required_columns": [
+    "applicant_id",
+    "annual_income",
+    "loan_amount",
+    "loan_term_months"
+  ]
+}

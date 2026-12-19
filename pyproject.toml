@@ -9,8 +9,18 @@ description = "AI-powered credit risk and loan intelligence learning project"
 requires-python = ">=3.10"
 dependencies = [
     "python-dotenv>=1.0,<2.0",
+    "pandas>=2.2,<4.0",
+    "PyMuPDF>=1.24,<2.0",
     "streamlit>=1.40,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

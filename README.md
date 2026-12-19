@@ -54,10 +54,10 @@ credence/
 
 ## Implementation phases
 
-1. **Foundation (current):** project structure, settings, logging, and a minimal
-   Streamlit app.
-2. **Upload and validation:** CSV/PDF upload, input schemas, validation, and
-   document text extraction.
+1. **Foundation:** project structure, settings, logging, and a minimal Streamlit
+   app.
+2. **Upload and validation (current):** CSV/PDF upload, schema-based CSV
+   validation, file checks, and PDF text extraction for review.
 3. **Databricks ingestion:** secure connection setup, landing storage, and
    Bronze Delta data.
 4. **Lakehouse transformations:** Silver and Gold data layers and job status.
@@ -84,6 +84,23 @@ ignored by Git. No Databricks credentials are needed to run the Phase 1 app.
 
 ## Current status
 
-Phase 1 only: the app displays a starter page and loads local settings. Upload,
-document extraction, data processing, modeling, and reporting have not been
-implemented yet.
+Phase 2 provides in-memory CSV and PDF upload workflows. The CSV schema in
+`schemas/loan_application.schema.json` requires `applicant_id`, `annual_income`,
+`loan_amount`, and `loan_term_months`; update this file to match the dataset you
+intend to use. CSV values are displayed as text for preview, not cleaned or
+transformed. PDF text is extracted locally with PyMuPDF; scanned PDFs may have
+no selectable text because OCR is not included. Uploads are not written to disk.
+Databricks, ETL, model training, predictions, and reports are not implemented.
+
+Maximum upload sizes can be changed with `MAX_CSV_SIZE_MB` and
+`MAX_PDF_SIZE_MB` in the local `.env` file. Both values must be positive whole
+numbers.
+
+## Run tests
+
+Install the optional test dependency and run the synthetic-file tests:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+```
